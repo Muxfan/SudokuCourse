@@ -1,0 +1,42 @@
+﻿<Window x:Class="SudokuCourse.RecordsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Рекорды"
+        Width="520"
+        Height="420"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Name="HeaderText"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Margin="0,0,0,10"/>
+
+        <DataGrid Name="GridRecords"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Имя" Binding="{Binding PlayerName}" Width="*"/>
+                <DataGridTextColumn Header="Время" Binding="{Binding TimeText}" Width="120"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding DateText}" Width="160"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2"
+                Content="Закрыть"
+                Width="120"
+                Height="32"
+                HorizontalAlignment="Right"
+                Margin="0,10,0,0"
+                Click="Close_Click"/>
+    </Grid>
+</Window>
